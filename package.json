@@ -37,12 +37,13 @@
     "build": "tsc",
     "start": "node dist/index.js",
     "dev": "tsx watch src/index.ts",
+    "dev:vercel": "vercel dev",
     "pack:check": "npm pack --dry-run",
     "release:check": "node scripts/check-release.mjs && npm run build && npm run pack:check",
     "prepublishOnly": "npm run release:check"
   },
   "dependencies": {
-    "@modelcontextprotocol/sdk": "^1.0.0",
+    "@modelcontextprotocol/sdk": "^1.29.0",
     "zod": "^3.23.0"
   },
   "devDependencies": {

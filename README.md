@@ -86,6 +86,62 @@ Add this to `claude_desktop_config.json`:
 }
 ```
 
+## Deploy to Vercel
+
+You can host `datamuse-mcp` as a remote stateless Streamable HTTP MCP server on Vercel with zero environment variables required.
+
+### 1. Deploy
+
+Using the Vercel CLI:
+
+```bash
+npm install -g vercel
+vercel
+```
+
+Or import this repository directly in the Vercel Dashboard and click **Deploy**.
+
+For local Vercel emulation:
+
+```bash
+npm run dev:vercel
+```
+
+### 2. Endpoints
+
+- `POST /mcp` (and `POST /api/mcp`): Streamable HTTP MCP endpoint
+- `GET /` (and `GET /api/health`): Health check endpoint
+
+### 3. Connect from an MCP client
+
+Point any Streamable HTTP MCP client to your deployment URL:
+
+```json
+{
+  "mcpServers": {
+    "datamuse": {
+      "url": "https://<your-deployment>.vercel.app/mcp"
+    }
+  }
+}
+```
+
+### 4. Smoke test with curl
+
+```bash
+# List tools
+curl -X POST https://<your-deployment>.vercel.app/mcp \
+  -H "Content-Type: application/json" \
+  -H "Accept: application/json, text/event-stream" \
+  -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}'
+
+# Call a tool
+curl -X POST https://<your-deployment>.vercel.app/mcp \
+  -H "Content-Type: application/json" \
+  -H "Accept: application/json, text/event-stream" \
+  -d '{"jsonrpc":"2.0","id":2,"method":"tools/call","params":{"name":"find_synonyms","arguments":{"word":"happy","max":5}}}'
+```
+
 ## Exposed tools
 
 - `find_synonyms`
