@@ -120,7 +120,7 @@ Point any Streamable HTTP MCP client to your deployment URL:
 {
   "mcpServers": {
     "datamuse": {
-      "url": "https://<your-deployment>.vercel.app/mcp"
+      "url": "https://datamuse.sixtyoneeighty.com/mcp"
     }
   }
 }
@@ -130,13 +130,13 @@ Point any Streamable HTTP MCP client to your deployment URL:
 
 ```bash
 # List tools
-curl -X POST https://<your-deployment>.vercel.app/mcp \
+curl -X POST https://datamuse.sixtyoneeighty.com/mcp \
   -H "Content-Type: application/json" \
   -H "Accept: application/json, text/event-stream" \
   -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}'
 
 # Call a tool
-curl -X POST https://<your-deployment>.vercel.app/mcp \
+curl -X POST https://datamuse.sixtyoneeighty.com/mcp \
   -H "Content-Type: application/json" \
   -H "Accept: application/json, text/event-stream" \
   -d '{"jsonrpc":"2.0","id":2,"method":"tools/call","params":{"name":"find_synonyms","arguments":{"word":"happy","max":5}}}'
